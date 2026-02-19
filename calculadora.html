@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: chartreuse;
+        }
+
+        button{
+            margin: 20px;
+            font-size: 20px;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover{
+             cursor: pointer;
+             background-color: darkblue; 
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    <H1>CALCULADORA SIMPLES COM JAVASCRIPT</H1>
+
+    <P>UMA CALCULADORA EM QUE VC  ADCIONA DOIS NUMEROS E FAZ OPERAÇÕES BASICAS COMO:</P>
+    <p>subtração (-),  adição(+),  multiplicação(x)  ou  divisão(/)</p>
+    <p>após apertar o botão de iniciar será exibida uma mensagem de alerta para a escolha dos numeros</p>
+    <br>
+    <br>
+    <button onclick="começar()">iniciar</button> <button onclick="recomeçar()">reiniciar</button>
+    <br>
+    <br>
+    <button onclick="adição()">+</button> <button onclick="subtração()">-</button> <button onclick="multiplicação()">x</button> <button onclick="divisão()">/</button>
+
+
+    <script>
+        let conta = []
+
+        function começar(){
+
+            let num = Number(prompt("QUAL O VALOR? "))
+
+            if (conta.length < 2) {
+                conta.push(num);
+            } else {
+                alert("Limite máximo de 2 elementos atingido.");
+            }
+        }
+
+        function recomeçar(){
+            conta.length = 0
+
+            alert("FINALIZADO COM SUCESSO")
+        }
+
+        function adição(){
+            const num1 = conta[0]
+            const num2 = conta[1]
+
+            const soma = num1 + num2
+
+            alert(`O RESULTADO DA SOMA É: ${soma}`)
+        }
+
+        function subtração(){
+            const num1 = conta[0]
+            const num2 = conta[1]
+
+            const subtração = num1 - num2
+
+            alert(`O RESULTADO DA SUBTRAÇÃO É: ${subtração}`)
+        }
+
+        function multiplicação(){
+
+            const num1 = conta[0]
+            const num2 = conta[1]
+
+            const multiplicação = num1 * num2
+
+            alert(`O RESULTADO DA MULTIPLICAÇÃO É: ${multiplicação}`)
+
+        }
+
+        function divisão(){
+            
+            const num1 = conta[0]
+            const num2 = conta[1]
+
+            const divisão = num1 / num2
+
+            alert(`O RESULTADO DA DIVISÃO É: ${divisão}`)
+        }
+
+        console.log(conta)
+
+
+    </script>
+    
+</body>
+</html>
